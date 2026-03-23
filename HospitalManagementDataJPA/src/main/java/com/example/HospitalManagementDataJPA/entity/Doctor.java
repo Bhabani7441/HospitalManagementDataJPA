@@ -1,0 +1,40 @@
+package com.example.HospitalManagementDataJPA.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+@Entity
+@Getter
+@Setter
+@ToString(exclude = {"appointments", "patients", "departments"}) // avoid infinite loop
+@NoArgsConstructor
+@AllArgsConstructor
+public class Doctor {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false , length = 100)
+    private String name;
+
+    @Column(length = 100)
+    private String specialization;
+
+    @Column(unique = true , nullable = false , length = 100)
+    private String email;
+
+    @OneToMany(mappedBy = "doctor")
+    private List<Patient> patients = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "doctors")
+    private Set<Department> departments = new HashSet<>();
+
+    @OneToMany(mappedBy = "doctor")
+    private List<Appointment> appointments = new ArrayList<>();
+}
